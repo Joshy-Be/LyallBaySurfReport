@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}Guide - LBSV{% endblock %}
+
+{% block content %}
+<!--shows the user step by step how to use the webapp-->
+<div class="container py-5" style="max-width: 700px;">
+    <h1 class="fw-bold mb-4">How to use Lyall Bay Surf Visualiser</h1>
+    <p class="text-secondary mb-4">
+        A quick rundown on how to use this app.
+    </p>
+
+    <div class="accordion" id="guideAccordion">
+
+        <div class="accordion-item bg-body-tertiary border-0 mb-2 rounded-3 overflow-hidden">
+            <h2 class="accordion-header">
+                <button class="accordion-button bg-body-tertiary text-body" type="button" data-bs-toggle="collapse" data-bs-target="#step1">
+                    Step 1 - Set your preferences
+                </button>
+            </h2>
+            <div id="step1" class="accordion-collapse collapse show" data-bs-parent="#guideAccordion">
+                <div class="accordion-body text-secondary">
+                    Head to the <a href="/preferences">preferences</a> page and choose your experience level (beginner, intermediate or advanced). This automatically sets your preferred conditions, which you can edit later if you want. Leave the override fields blank to keep default settings. Enable notifications if you want told when the conditions suit you.
+                </div>
+            </div>
+        </div>
+
+        <div class="accordion-item bg-body-tertiary border-0 mb-2 rounded-3 overflow-hidden">
+            <h2 class="accordion-header">
+                <button class="accordion-button collapsed bg-body-tertiary text-body" type="button" data-bs-toggle="collapse" data-bs-target="#step2">
+                    Step 2 - Check the conditions
+                </button>
+            </h2>
+            <div id="step2" class="accordion-collapse collapse" data-bs-parent="#guideAccordion">
+                <div class="accordion-body text-secondary">
+                    Go to the <a href="/conditions">conditions</a> page and you'll see the current conditions typed in for you. 'check submissions' button and It will then calculate and show you an estimate of how high the waves will be, what type of wave it'll be and how far apart sets are, as well as a visual representation of the surf. You can also manually enter your own data to see how different conditions are like in Lyall Bay.
+                </div>
+            </div>
+        </div>
+
+        <div class="accordion-item bg-body-tertiary border-0 mb-2 rounded-3 overflow-hidden">
+            <h2 class="accordion-header">
+                <button class="accordion-button collapsed bg-body-tertiary text-body" type="button" data-bs-toggle="collapse" data-bs-target="#step3">
+                    Step 3 - Be notified when it's good for you
+                </button>
+            </h2>
+            <div id="step3" class="accordion-collapse collapse" data-bs-parent="#guideAccordion">
+                <div class="accordion-body text-secondary">
+                    If you kept notifications on and the conditions fit into your preferred conditions, you'll be notified.
+                </div>
+            </div>
+        </div>
+
+        <div class="accordion-item bg-body-tertiary border-0 mb-2 rounded-3 overflow-hidden">
+            <h2 class="accordion-header">
+                <button class="accordion-button collapsed bg-body-tertiary text-body" type="button" data-bs-toggle="collapse" data-bs-target="#step4">
+                    Step 4 - Check the home page
+                </button>
+            </h2>
+            <div id="step4" class="accordion-collapse collapse" data-bs-parent="#guideAccordion">
+                <div class="accordion-body text-secondary">
+                    The current conditions will show up on the <a href="/">home page</a>, so you can easily glance back at the conditions without hassle.
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

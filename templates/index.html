@@ -1,0 +1,198 @@
+<!-- this is for the home page-->
+{% extends "base.html" %}
+
+{% block title %}Lyall Bay Surf Visualiser{% endblock %}
+
+{% block content %}
+
+<!--notification system when the conditions match the user preference-->
+{% if notification %}
+<div class="toast-container position-fixed top-0 end-0 p-3">
+  <div
+    class="toast align-items-center text-bg-primary border-0 show"
+    role="alert"
+    aria-live="assertive"
+    aria-atomic="true"
+    id="matchToast"
+  >
+    <div class="d-flex">
+      <div class="toast-body">
+        {{ notification }}
+      </div>
+
+      <button
+        type="button"
+        class="btn-close btn-close-white me-2 m-auto"
+        data-bs-dismiss="toast"
+        aria-label="Close"
+      ></button>
+    </div>
+  </div>
+</div>
+{% endif %}
+
+
+<header class="text-center py-5">
+  <div class="container">
+    <h1 class="fw-bold display-4">Know before you paddle out</h1>
+
+    <p class="lead text-secondary col-md-8 mx-auto">
+      A surf report visualiser webapp built by and made for surfers at Lyall Bay.
+    </p>
+  </div>
+</header>
+
+
+<section class="py-3">
+  <div class="container col-md-6">
+
+    <div class="card bg-body-tertiary border-0 rounded-4 p-3 text-center">
+
+      <span class="text-secondary small">
+        Current Lyall Bay Conditions:
+      </span>
+
+
+      <!--if cant grab live data, tells the user that and says using previous data and to refresh the page-->
+      {% if liveDataError %}
+      <div class="alert alert-warning mt-2 mb-2" role="alert">
+        {{ liveDataError }}
+      </div>
+      {% endif %}
+
+
+      {% if lastConditions %}
+
+      <div class="d-flex justify-content-center align-items-baseline gap-2 my-2">
+
+        <span class="display-5">
+          {{ lastConditions.breakingHeight }}
+        </span>
+
+        <span class="text-secondary">
+          {{ lastConditions.unitLabel }} face
+        </span>
+
+      </div>
+
+
+      <span class="badge bg-warning text-dark align-self-center px-3 py-2 text-capitalize">
+        {{ lastConditions.breakerType }} wave
+      </span>
+
+
+      <span class="text-secondary small mt-2">
+        Time between sets: ~{{ lastConditions.setInterval }}s
+      </span>
+
+
+      {% else %}
+
+      <div class="d-flex justify-content-center align-items-baseline gap-2 my-2">
+
+        <span class="display-5 text-secondary">
+          --
+        </span>
+
+        <span class="text-secondary">
+          no data yet
+        </span>
+
+      </div>
+
+
+      <a href="/conditions" class="btn btn-sm btn-primary">
+        Check conditions
+      </a>
+
+      {% endif %}
+
+    </div>
+  </div>
+</section>
+
+<!--some cards with photos to make the webapp somewhat interesting-->
+<section class="py-5">
+  <div class="container">
+
+    <div class="row g-4">
+
+      <div class="col-md-4">
+        <div class="card h-100">
+
+          <img
+            src="{{ url_for('static', filename='img/image1.png') }}"
+            class="card-img-top"
+            alt="Screenshot of surf visualiser"
+          >
+
+          <div class="card-body">
+
+            <h5 class="card-title">
+              Visualised Conditions
+            </h5>
+
+            <p class="card-text">
+              Be able to see the surf rather than looking through graphs and numbers
+            </p>
+
+          </div>
+        </div>
+      </div>
+
+
+      <div class="col-md-4">
+        <div class="card h-100">
+
+          <img
+            src="{{ url_for('static', filename='img/image2.jpg') }}"
+            class="card-img-top"
+            alt="Photo of a party wave"
+          >
+
+          <div class="card-body">
+
+            <h5 class="card-title">
+              For all levels
+            </h5>
+
+            <p class="card-text">
+              Built for beginner, intermediate, advanced and all those in-between
+            </p>
+
+          </div>
+        </div>
+      </div>
+
+
+      <div class="col-md-4">
+        <div class="card h-100">
+
+          <img
+            src="{{ url_for('static', filename='img/image3.jpg') }}"
+            class="card-img-top"
+            alt="Photo of Lyall Bay"
+          >
+
+          <div class="card-body">
+
+            <h5 class="card-title">
+              Built for Lyall Bay
+            </h5>
+
+            <p class="card-text">
+              Only focusing on one break, meaning more accuracy
+            </p>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- Need to get some photos for the cards -->
+
+{% endblock %}

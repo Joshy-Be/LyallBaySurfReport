@@ -1,0 +1,66 @@
+<!--shared shell/template for other pages to use-->
+<!--containes navbar, footer, bootstrap icon links-->
+<!--other pages build off from this and fill in the content block-->
+
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Lyall Bay Surf Visualiser Visualiser{% endblock %}</title>
+     <link rel="stylesheet" href="{{ url_for('static', filename='css/bootstrap.min.css') }}" />
+     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+</head>
+
+<body>
+<!--the header in every page-->
+  <nav class="navbar navbar-expand-lg bg-body-tertiary">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="/">Lyall Bay Surf Visualiser</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="/">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/conditions">Conditions</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/preferences">Preferences</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/guide">Guide</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/about">About</a>
+          </li>
+        </ul>
+        <ul class="navbar-nav">
+          <li class="nav-item">
+            <a class="nav-link disabled" aria-disabled="true">Sign up</a>
+          </li>  
+          <li class="nav-item">
+            <a class="nav-link disabled" aria-disabled="true">Log in</a>
+          </li>
+          <!--Reenable and link up these two when databased stuff is sorted-->
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+<!-- reminder to link buttons after making files-->
+
+<!--where everything goes-->
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+<!--the footer at the bottom of the page-->
+  <footer class="text-center text-secondary py-4">
+    Lyall Bay Surf Visualiser 
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/bootstrap.bundle.min.js') }}"></script>
+</body>

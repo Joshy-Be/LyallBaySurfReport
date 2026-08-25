@@ -1,0 +1,325 @@
+{% extends "base.html" %}
+
+{% block title %}Preferences - LBSV{% endblock %}
+
+{% block content %}
+
+<!--
+This is the preferences page script
+
+form saves to session
+database isn't done yet, so preferences are saved as cookies
+-->
+<div class="container py-5" style="max-width: 600px;">
+    <h1 class="mb-4">Your surf preferences</h1>
+
+    <form method="POST" class="card bg-body-tertiary border-0 rounded-4 p-4 mb-4">
+
+        <div class="mb-3">
+            <span class="form-label d-block">Units</span>
+
+            <div class="btn-group w-100" role="group" aria-label="Choose your preferred units">
+
+                <input
+                    type="radio"
+                    class="btn-check"
+                    name="unit"
+                    id="unit-metric"
+                    value="metric"
+                    autocomplete="off"
+                    {% if saved and saved.unit == "metric" %}checked{% endif %}
+                >
+                <label class="btn btn-outline-primary" for="unit-metric">
+                    Metric (metres)
+                </label>
+
+                <input
+                    type="radio"
+                    class="btn-check"
+                    name="unit"
+                    id="unit-imperial"
+                    value="imperial"
+                    autocomplete="off"
+                    {% if saved and saved.unit == "imperial" %}checked{% endif %}
+                >
+                <label class="btn btn-outline-primary" for="unit-imperial">
+                    Imperial (feet)
+                </label>
+
+            </div>
+        </div>
+
+
+        <div class="mb-3">
+            <label for="experienceLevel" class="form-label">
+                Experience Level
+            </label>
+
+            <select
+                class="form-select"
+                id="experienceLevel"
+                name="experienceLevel"
+                required
+            >
+                <option value="" disabled
+                    {% if not saved %}selected{% endif %}>
+                    Choose one
+                </option>
+
+                <option value="beginner"
+                    {% if saved and saved.experienceLevel == "beginner" %}selected{% endif %}>
+                    Beginner
+                </option>
+
+                <option value="intermediate"
+                    {% if saved and saved.experienceLevel == "intermediate" %}selected{% endif %}>
+                    Intermediate
+                </option>
+
+                <option value="advanced"
+                    {% if saved and saved.experienceLevel == "advanced" %}selected{% endif %}>
+                    Advanced
+                </option>
+            </select>
+        </div>
+
+
+        <!--
+        min/max fields are optional, so being left blank means
+        experience level default value is used
+        -->
+
+        <div class="mb-3">
+            <span class="form-label d-block">
+                Wave height range (<span id="unit-label">
+                    {{ "ft" if saved and saved.unit == "imperial" else "m" }}
+                </span>)
+            </span>
+
+            <div class="row g-2">
+
+                <div class="col-6">
+                    <input
+                        type="number"
+                        step="0.01"
+                        min="0"
+                        class="form-control"
+                        id="minHeight"
+                        name="minHeight"
+                        placeholder="Min (optional)"
+                        value="{% if saved and saved.minHeight is not none %}{{ saved.minHeight }}{% endif %}"
+                    >
+                </div>
+
+                <div class="col-6">
+                    <input
+                        type="number"
+                        step="0.01"
+                        min="0"
+                        class="form-control"
+                        id="maxHeight"
+                        name="maxHeight"
+                        placeholder="Max (optional)"
+                        value="{% if saved and saved.maxHeight is not none %}{{ saved.maxHeight }}{% endif %}"
+                    >
+                </div>
+
+            </div>
+
+            <small class="text-secondary">
+                Leave blank to use the default setting for your experience level.
+            </small>
+        </div>
+
+
+        <div class="mb-3">
+            <span class="form-label d-block">
+                Swell period range (secs)
+            </span>
+
+            <div class="row g-2">
+
+                <div class="col-6">
+                    <input
+                        type="number"
+                        step="0.5"
+                        min="0"
+                        class="form-control"
+                        id="minPeriod"
+                        name="minPeriod"
+                        placeholder="Min (optional)"
+                        value="{% if saved and saved.minPeriod is not none %}{{ saved.minPeriod }}{% endif %}"
+                    >
+                </div>
+
+                <div class="col-6">
+                    <input
+                        type="number"
+                        step="0.5"
+                        min="0"
+                        class="form-control"
+                        id="maxPeriod"
+                        name="maxPeriod"
+                        placeholder="Max (optional)"
+                        value="{% if saved and saved.maxPeriod is not none %}{{ saved.maxPeriod }}{% endif %}"
+                    >
+                </div>
+
+            </div>
+
+            <small class="text-secondary">
+                Leave blank to use the default setting for your experience level.
+            </small>
+        </div>
+
+
+        <div class="mb-3 form-check">
+
+            <input
+                type="checkbox"
+                class="form-check-input"
+                id="notifEnabled"
+                name="notifEnabled"
+                {% if saved and saved.notifEnabled %}checked{% endif %}
+            >
+
+            <label class="form-check-label" for="notifEnabled">
+                Notify me when the conditions match my preferences
+            </label>
+
+        </div>
+
+
+        <button type="submit" class="btn btn-primary w-100">
+            Save preferences
+        </button>
+
+    </form>
+
+
+    {% if error %}
+    <div class="alert alert-danger" role="alert">
+        {{ error }}
+    </div>
+    {% endif %}
+
+
+    <!--confirms the user saved preference to the user-->
+
+    {% if saved %}
+    <div class="card bg-body-tertiary border-0 rounded-4 p-4">
+
+        <span class="text-secondary small text-uppercase mb-2">
+            Preferences saved
+        </span>
+
+
+        <div class="row g-2 mt-1">
+
+            <div class="col-6">
+                <div class="card bg-body border-0 rounded-3 p-2">
+
+                    <span class="text-secondary">
+                        Min wave height
+                    </span>
+
+                    <span>
+                        {{ saved.minHeight }} {{ saved.heightUnit }}
+                    </span>
+
+                </div>
+            </div>
+
+
+            <div class="col-6">
+                <div class="card bg-body border-0 rounded-3 p-2">
+
+                    <span class="text-secondary">
+                        Max wave height
+                    </span>
+
+                    <span>
+                        {% if saved.maxHeight is not none %}
+                            {{ saved.maxHeight }} {{ saved.heightUnit }}
+                        {% else %}
+                            No limit
+                        {% endif %}
+                    </span>
+
+                </div>
+            </div>
+
+
+            <div class="col-6">
+                <div class="card bg-body border-0 rounded-3 p-2">
+
+                    <span class="text-secondary">
+                        Min period
+                    </span>
+
+                    <span>
+                        {{ saved.minPeriod }}s
+                    </span>
+
+                </div>
+            </div>
+
+
+            <div class="col-6">
+                <div class="card bg-body border-0 rounded-3 p-2">
+
+                    <span class="text-secondary">
+                        Max period
+                    </span>
+
+                    <span>
+                        {% if saved.maxPeriod is not none %}
+                            {{ saved.maxPeriod }}s
+                        {% else %}
+                            No limit
+                        {% endif %}
+                    </span>
+
+                </div>
+            </div>
+
+
+            <div class="col-6">
+                <div class="card bg-body border-0 rounded-3 p-2">
+
+                    <span class="text-secondary">
+                        Experience level
+                    </span>
+
+                    <span class="text-capitalize">
+                        {{ saved.experienceLevel }}
+                    </span>
+
+                </div>
+            </div>
+
+
+            <div class="col-6">
+                <div class="card bg-body border-0 rounded-3 p-2">
+
+                    <span class="text-secondary">
+                        Notifications
+                    </span>
+
+                    <span>
+                        {{ "On" if saved.notifEnabled else "Off" }}
+                    </span>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+    {% endif %}
+
+</div>
+
+
+<script src="{{ url_for('static', filename='js/preferences.js') }}"></script>
+
+{% endblock %}
